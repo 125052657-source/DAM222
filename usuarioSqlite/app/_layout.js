@@ -6,7 +6,7 @@ export default function RootLayout(){
     <Stack>
         <Stack.Screen name="(Tabs)" options={{headerShown:false}}/>
 
-        <Stack.Screen name="datella" options={{title:"Detalle del Usuario"}}/>
+        <Stack.Screen name="detalle" options={{title:"Detalle del Usuario"}}/>
 
         <Stack.Screen name="actualiza" options={{title:"Actualizar"}}/>
 

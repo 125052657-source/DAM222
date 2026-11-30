@@ -1,39 +1,30 @@
 import React, { useState } from 'react';
-import { SafeAreaView,View,Text, TextInput, Pressable, StyleSheet,} from 'react-native';
-import { useLocalSearchParams } from 'expo-router';
-
+import { SafeAreaView, View, Text, TextInput, Pressable, StyleSheet, Alert } from 'react-native';
+import { router, useLocalSearchParams } from 'expo-router';
+import { editarUsuario } from '../services/usuariosService';
 
 export default function ActualizarUsuarioScreen() {
+  const params = useLocalSearchParams();
 
-  const params =useLocalSearchParams();
+  const [nombre, setNombre] = useState(String(params.nombre ?? ''));
+  const [edad, setEdad] = useState(String(params.edad ?? ''));
 
-  const [nombre, setNombre] = useState(String(params.nombre ?? ""));
-  const [edad, setEdad] = useState(String(params.edad ?? ""));
-
-  const actualizarUsuario = () => {
-    console.log('Actualizando usuario:', {
-      id: params.id,
-      nombre,
-      edad: Number(edad),
-    });
+  const actualizarUsuario = async () => {
+    try {
+      await editarUsuario(params.id, nombre, edad);
+      Alert.alert('Éxito', 'Usuario actualizado correctamente');
+      router.back();
+    } catch (e) {
+      Alert.alert('Error', e.message);
+    }
   };
-
-
-
 
   return (
     <SafeAreaView style={styles.container}>
-
-      <Text style={styles.titulo}>
-        Actualizar Usuario
-      </Text>
+      <Text style={styles.titulo}>Actualizar Usuario</Text>
 
       <View style={styles.card}>
-
-        <Text style={styles.label}>
-          Nombre
-        </Text>
-
+        <Text style={styles.label}>Nombre</Text>
         <TextInput
           style={styles.input}
           value={nombre}
@@ -41,10 +32,7 @@ export default function ActualizarUsuarioScreen() {
           placeholder="Nombre"
         />
 
-        <Text style={styles.label}>
-          Edad
-        </Text>
-
+        <Text style={styles.label}>Edad</Text>
         <TextInput
           style={styles.input}
           value={edad}
@@ -53,29 +41,20 @@ export default function ActualizarUsuarioScreen() {
           keyboardType="numeric"
         />
 
-        <Pressable
-          style={styles.boton}
-          onPress={actualizarUsuario}
-        >
-          <Text style={styles.textoBoton}>
-            Guardar cambios
-          </Text>
+        <Pressable style={styles.boton} onPress={actualizarUsuario}>
+          <Text style={styles.textoBoton}>Guardar cambios</Text>
         </Pressable>
-
       </View>
-
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-
   container: {
     flex: 1,
     backgroundColor: '#F5F7FA',
     padding: 20,
   },
-
   titulo: {
     fontSize: 28,
     fontWeight: 'bold',
@@ -83,21 +62,18 @@ const styles = StyleSheet.create({
     color: '#1F2937',
     marginBottom: 25,
   },
-
   card: {
     backgroundColor: '#FFFFFF',
     borderRadius: 15,
     padding: 25,
     elevation: 5,
   },
-
   label: {
     fontSize: 16,
     fontWeight: 'bold',
     color: '#374151',
     marginBottom: 8,
   },
-
   input: {
     borderWidth: 1,
     borderColor: '#D1D5DB',
@@ -106,7 +82,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     marginBottom: 20,
   },
-
   boton: {
     backgroundColor: '#FACC15',
     paddingVertical: 12,
@@ -114,11 +89,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 10,
   },
-
   textoBoton: {
     color: '#1F2937',
     fontSize: 16,
     fontWeight: 'bold',
   },
-
 });
