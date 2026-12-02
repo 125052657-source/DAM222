@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "repa2",
+    "name": "Usuarios SQLite",
     "slug": "repa2",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -15,9 +15,10 @@
       "supportsTablet": true
     },
     "android": {
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+    "package": "com.upq.usuariosqlite",
+    "adaptiveIcon": {
+      "foregroundImage": "./assets/adaptive-icon.png",
+      "backgroundColor": "#ffffff"
       }
     },
     "web": {
@@ -27,6 +28,16 @@
       "expo-router",
       "expo-font",
       "expo-sqlite"
-    ]
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "7211aad4-51da-4b31-a0a8-ddd470fac7e5"
+      }
+    }
   }
 }
