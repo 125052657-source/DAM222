@@ -1,7 +1,8 @@
 {
   "expo": {
-    "name": "BancoTiempo",
-    "slug": "BancoTiempo",
+    "name": "Banco de Tiempo",
+    "slug": "bancotiempo",
+    "scheme": "bancotiempo",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -10,18 +11,39 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.upq.bancotiempo",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "backgroundColor": "#EFF6FF",
+        "foregroundImage": "./assets/icon.png"
       }
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "expo-status-bar"
-    ]
+      "expo-router",
+      "expo-font",
+      "expo-status-bar",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#F5F7FA"
+        }
+      ],
+      "expo-sqlite"
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "50abb2ad-6914-4ea6-8762-e7b479e6d0e2"
+      }
+    }
   }
 }

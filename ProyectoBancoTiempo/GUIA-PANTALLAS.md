@@ -1,8 +1,8 @@
 # Banco de Tiempo y Talento · Guía de pantallas
 
-Aplicación Expo/React Native con navegación propia (sin librerías externas) y datos
-en memoria. Las operaciones CRUD, solicitudes, intercambios, créditos, calificaciones,
-favoritos y reportes funcionan realmente dentro de la sesión.
+Aplicación Expo/React Native con navegación basada en archivos (`expo-router`) y persistencia local
+con SQLite (`expo-sqlite`). Las operaciones CRUD, solicitudes, intercambios, créditos, calificaciones,
+favoritos y reportes se guardan localmente en el dispositivo.
 
 ## Cómo ejecutar
 
@@ -88,6 +88,7 @@ entrar como Ana o como Lucía sin escribir credenciales.
 
 ## Nota sobre persistencia
 
-Los datos viven en `src/src/data/seed.js` y se administran con `src/src/context/DataContext.js`.
-Al cerrar la app se reinician los datos iniciales. Esto es intencional porque la
-actividad pidió interfaces y lógica funcional, sin base de datos.
+Los datos iniciales viven en `src/data/seed.js`, se crean/siembran en SQLite desde
+`src/database/database.js` (`bancotiempo.db`), se consultan y modifican con
+`src/repositories/bancoTiempoRepository.js` y se exponen a la UI mediante
+`src/context/DataContext.js`.

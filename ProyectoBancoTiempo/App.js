@@ -1,20 +1,3 @@
-import React from 'react';
-import { StatusBar } from 'expo-status-bar';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
-
-import { DataProvider } from './src/src/context/DataContext';
-import NavigationProvider from './src/src/navigation/NavigationProvider';
-import { screens } from './src/src/navigation/screens';
-// import screens from './src/navigation/screens';
-
-// Proyecto BancoTiempo
-export default function App() {
-  return (
-    <SafeAreaProvider>
-      <StatusBar style="dark" />
-      <DataProvider>
-        <NavigationProvider screens={screens} initial="Bienvenida" />
-      </DataProvider>
-    </SafeAreaProvider>
-  );
-}
+// La entrada principal de la app ahora es "expo-router/entry" (definido en package.json).
+// El layout raíz y el enrutamiento viven en app/_layout.js y la carpeta app/.
+import 'expo-router/entry';
