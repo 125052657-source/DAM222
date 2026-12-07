@@ -109,11 +109,7 @@ export default function CreditoFormScreen() {
         placeholder="Ej. Pago por clase de guitarra"
       />
 
-      <InfoBox
-        text="La transferencia mueve el saldo de inmediato y queda registrada en el historial de ambas personas."
-      />
-
-      <Button label="Confirmar transferencia" icon="checkmark-circle-outline" onPress={enviar} />
+      <Button label="Confirmar transferencia" onPress={enviar} />
       <Button label="Cancelar" variant="outline" onPress={() => router.back()} />
     </Screen>
   );

@@ -23,6 +23,6 @@ const styles = StyleSheet.create({
     marginTop: spacing.md,
     marginBottom: spacing.sm,
   },
-  title: { fontSize: 15, fontWeight: '700', color: colors.text },
-  action: { fontSize: 12, fontWeight: '700', color: colors.primary },
+  title: { fontSize: 15, fontWeight: '700', color: colors.primary },
+  action: { fontSize: 12, fontWeight: '700', color: colors.accent },
 });

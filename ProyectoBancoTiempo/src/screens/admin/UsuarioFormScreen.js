@@ -105,15 +105,7 @@ export default function UsuarioFormScreen() {
         ))}
       </View>
 
-      <InfoBox
-        text={
-          editando
-            ? 'Suspender una cuenta impide que la persona inicie sesión, pero conserva su historial.'
-            : 'Al crear la cuenta la persona recibe 5 créditos de bienvenida automáticamente.'
-        }
-      />
-
-      <AdminButton label={editando ? 'Guardar cambios' : 'Crear usuario'} icon="checkmark-circle-outline" onPress={guardar} />
+      <AdminButton label={editando ? 'Guardar cambios' : 'Crear usuario'} onPress={guardar} />
       <AdminButton label="Cancelar" variant="outline" onPress={() => router.back()} />
     </Screen>
   );

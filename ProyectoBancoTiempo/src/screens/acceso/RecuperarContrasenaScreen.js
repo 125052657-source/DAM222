@@ -8,7 +8,7 @@ import Button from '../../components/Button';
 import { colors, radius, spacing } from '../../theme';
 
 export default function RecuperarContrasenaScreen() {
-  const [correo, setCorreo] = useState('ana.martinez@correo.mx');
+  const [correo, setCorreo] = useState('haziel.cornejo@correo.mx');
 
   const enviar = () => {
     if (!correo.includes('@')) {

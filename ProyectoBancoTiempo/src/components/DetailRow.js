@@ -1,29 +1,22 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import { colors, spacing } from '../theme';
 
-export default function DetailRow({ label, value, icon, tone = 'primary' }) {
-  const color = tone === 'admin' ? colors.admin : colors.primary;
+export default function DetailRow({ label, value }) {
   return (
     <View style={styles.row}>
-      {icon ? <Ionicons name={icon} size={17} color={color} style={{ marginRight: spacing.sm }} /> : null}
-      <View style={{ flex: 1 }}>
-        <Text style={styles.label}>{label}</Text>
-        <Text style={styles.value}>{value || '—'}</Text>
-      </View>
+      <Text style={styles.label}>{label}</Text>
+      <Text style={styles.value}>{value || '—'}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   row: {
-    flexDirection: 'row',
-    alignItems: 'center',
     paddingVertical: spacing.sm + 2,
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
   },
-  label: { fontSize: 11, color: colors.textMuted },
-  value: { fontSize: 14, fontWeight: '600', color: colors.text, marginTop: 1 },
+  label: { fontSize: 12, color: colors.textMuted },
+  value: { fontSize: 15, fontWeight: '600', color: colors.text, marginTop: 2 },
 });

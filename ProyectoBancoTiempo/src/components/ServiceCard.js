@@ -65,5 +65,5 @@ const styles = StyleSheet.create({
   author: { fontSize: 12, color: colors.textMuted, marginTop: 2 },
   desc: { fontSize: 13, color: colors.textMuted, lineHeight: 18, marginTop: spacing.xs + 2 },
   linea: { height: 1, backgroundColor: colors.border, marginVertical: spacing.sm },
-  meta: { fontSize: 12, fontWeight: '600', color: colors.text },
+  meta: { fontSize: 12, fontWeight: '600', color: colors.accent },
 });

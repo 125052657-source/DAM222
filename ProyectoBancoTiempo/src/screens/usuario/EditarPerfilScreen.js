@@ -13,7 +13,7 @@ import { useData } from '../../context/DataContext';
 
 export default function EditarPerfilScreen() {
   const { usuarioActual, actualizarPerfil } = useData();
-  const usuario = usuarioActual || { nombre: 'Ana Martínez', iniciales: 'AM' };
+  const usuario = usuarioActual || { nombre: 'Haziel Cornejo', iniciales: 'HC' };
 
   const [nombre, setNombre] = useState(usuario.nombre || '');
   const [telefono, setTelefono] = useState(usuario.telefono || '');
@@ -45,42 +45,19 @@ export default function EditarPerfilScreen() {
     <Screen>
       <Header title="Editar perfil" back />
 
-      <View style={styles.photoRow}>
-        <Avatar initials={usuario.iniciales || 'AM'} size={56} />
-        <View style={{ marginLeft: spacing.md }}>
-          <Text style={styles.photoTitle}>Foto de perfil</Text>
-          <Text style={styles.photoSub}>Las iniciales se actualizan con tu nombre.</Text>
-        </View>
-      </View>
-
-      <SectionTitle title="Datos personales" />
       <Field label="Nombre completo *" value={nombre} onChangeText={setNombre} />
       <Field
         label="Correo electrónico *"
         value={correo}
         onChangeText={setCorreo}
-        icon="mail-outline"
         keyboardType="email-address"
         autoCapitalize="none"
       />
-      <Field label="Teléfono" value={telefono} onChangeText={setTelefono} icon="call-outline" keyboardType="phone-pad" />
-      <Field label="Ubicación" value={ubicacion} onChangeText={setUbicacion} icon="location-outline" />
+      <Field label="Teléfono" value={telefono} onChangeText={setTelefono} keyboardType="phone-pad" />
+      <Field label="Ubicación" value={ubicacion} onChangeText={setUbicacion} />
+      <Field label="Biografía" value={bio} onChangeText={setBio} multiline />
 
-      <SectionTitle title="Sobre mí" />
-      <Field
-        label="Biografía"
-        value={bio}
-        onChangeText={setBio}
-        multiline
-        hint="Cuéntale a la comunidad qué sabes hacer y qué te gustaría aprender."
-      />
-
-      <InfoBox
-        tone="warning"
-        text="Tu correo se usa para iniciar sesión. Si lo cambias, deberás usarlo la próxima vez."
-      />
-
-      <Button label="Guardar cambios" icon="save-outline" onPress={guardar} />
+      <Button label="Guardar cambios" onPress={guardar} />
       <Button label="Cancelar" variant="outline" onPress={() => router.back()} />
     </Screen>
   );

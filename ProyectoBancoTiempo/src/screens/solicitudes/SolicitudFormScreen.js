@@ -119,11 +119,7 @@ export default function SolicitudFormScreen() {
         />
       </View>
 
-      <InfoBox
-        text="Al aceptar la solicitud se crea un intercambio. Los créditos se mueven cuando ambas personas confirman que la sesión se realizó."
-      />
-
-      <Button label="Enviar solicitud" icon="paper-plane-outline" onPress={enviar} />
+      <Button label="Enviar solicitud" onPress={enviar} />
       <Button label="Cancelar" variant="outline" onPress={() => router.back()} />
     </Screen>
   );

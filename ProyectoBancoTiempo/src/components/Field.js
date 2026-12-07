@@ -47,7 +47,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.card,
     borderRadius: radius.md,
     borderWidth: 1,
-    borderColor: '#D1D5DB',
+    borderColor: colors.border,
     paddingHorizontal: 12,
   },
   input: { flex: 1, fontSize: 15, color: colors.text, paddingVertical: 11 },

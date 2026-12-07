@@ -17,46 +17,34 @@ export default function CreditosScreen() {
   const gastados = movimientos.filter((m) => m.monto < 0).reduce((t, m) => t + Math.abs(Number(m.monto)), 0);
 
   return (
-    <UserScreen active="Créditos">
+    <UserScreen>
       <Header title="Mis créditos" />
 
-      <View style={styles.hero}>
-        <Text style={styles.heroLabel}>Saldo disponible</Text>
-        <Text style={styles.heroValue}>{saldo} h</Text>
-        <View style={styles.heroRow}>
-          <View style={styles.heroStat}>
-            <Ionicons name="arrow-down-circle-outline" size={16} color="#BBF7D0" />
-            <Text style={styles.heroStatText}>{ganados} ganados</Text>
-          </View>
-          <View style={styles.heroStat}>
-            <Ionicons name="arrow-up-circle-outline" size={16} color="#FECACA" />
-            <Text style={styles.heroStatText}>{gastados} usados</Text>
-          </View>
+      <View style={styles.card}>
+        <Text style={styles.label}>Saldo disponible</Text>
+        <Text style={styles.value}>{saldo} créditos</Text>
+        <View style={styles.linea} />
+        <View style={styles.row}>
+          <Text style={styles.statOk}>+{ganados} ganados</Text>
+          <Text style={styles.statNo}>-{gastados} usados</Text>
         </View>
       </View>
 
-      <Button label="Transferir créditos" icon="swap-horizontal-outline" onPress={() => router.push('/credito-form')} />
+      <Button label="Transferir créditos" onPress={() => router.push('/credito-form')} />
 
       <Text style={styles.section}>Movimientos</Text>
       {movimientos.length === 0 ? (
-        <EmptyState icon="receipt-outline" title="Sin movimientos" text="Aquí verás cada ingreso y egreso de créditos." />
+        <EmptyState title="Sin movimientos" text="No hay movimientos registrados." />
       ) : (
         movimientos.map((m) => {
           const positivo = Number(m.monto) > 0;
           return (
             <View key={m.id} style={styles.mov}>
-              <View style={[styles.movIcon, { backgroundColor: positivo ? colors.successSoft : colors.dangerSoft }]}>
-                <Ionicons
-                  name={positivo ? 'add-outline' : 'remove-outline'}
-                  size={18}
-                  color={positivo ? colors.success : colors.danger}
-                />
-              </View>
-              <View style={{ flex: 1, marginLeft: spacing.sm + 4 }}>
+              <View style={{ flex: 1 }}>
                 <Text style={styles.movConcepto}>{m.concepto}</Text>
                 <Text style={styles.movFecha}>{m.fecha}</Text>
               </View>
-              <Text style={[styles.movMonto, { color: positivo ? colors.success : colors.danger }]}>
+              <Text style={[styles.movMonto, { color: positivo ? colors.primary : colors.accent }]}>
                 {positivo ? '+' : ''}{m.monto} h
               </Text>
             </View>
@@ -65,7 +53,6 @@ export default function CreditosScreen() {
       )}
 
       <Pressable style={styles.historyLink} onPress={() => router.push('/intercambios')}>
-        <Ionicons name="swap-horizontal-outline" size={17} color={colors.primary} />
         <Text style={styles.historyText}>Ver mis intercambios</Text>
         <Ionicons name="chevron-forward" size={16} color={colors.textMuted} />
       </Pressable>
@@ -74,32 +61,32 @@ export default function CreditosScreen() {
 }
 
 const styles = StyleSheet.create({
-  hero: { backgroundColor: colors.primary, borderRadius: radius.lg, padding: spacing.lg },
-  heroLabel: { fontSize: 12, color: '#C7D2FE' },
-  heroValue: { fontSize: 42, fontWeight: '800', color: '#FFFFFF', marginTop: 2 },
-  heroText: { fontSize: 11, color: '#C7D2FE', marginTop: 2 },
-  heroRow: { flexDirection: 'row', marginTop: spacing.md },
-  heroStat: {
-    flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.12)',
-    borderRadius: radius.pill, paddingHorizontal: spacing.sm + 2, paddingVertical: 5,
-    marginRight: spacing.sm,
+  card: {
+    backgroundColor: colors.card,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    padding: spacing.md + 2,
   },
-  heroStatText: { fontSize: 11, fontWeight: '700', color: '#FFFFFF', marginLeft: 4 },
-  infoRow: { flexDirection: 'row', backgroundColor: colors.primarySoft, borderRadius: radius.md, padding: spacing.md, marginTop: spacing.md },
-  infoText: { flex: 1, fontSize: 11, color: colors.text, lineHeight: 17, marginLeft: spacing.sm },
-  section: { fontSize: 14, fontWeight: '700', color: colors.text, marginTop: spacing.lg, marginBottom: spacing.sm },
+  label: { fontSize: 12, color: colors.textMuted },
+  value: { fontSize: 28, fontWeight: 'bold', color: colors.primary, marginTop: 2 },
+  linea: { height: 1, backgroundColor: colors.border, marginVertical: spacing.sm + 2 },
+  row: { flexDirection: 'row', justifyContent: 'space-between' },
+  statOk: { fontSize: 13, fontWeight: '600', color: colors.primary },
+  statNo: { fontSize: 13, fontWeight: '600', color: colors.accent },
+  section: { fontSize: 15, fontWeight: 'bold', color: colors.text, marginTop: spacing.lg, marginBottom: spacing.sm },
   mov: {
     flexDirection: 'row', alignItems: 'center', backgroundColor: colors.card,
     borderRadius: radius.md, borderWidth: 1, borderColor: colors.border,
-    padding: spacing.sm + 4, marginBottom: spacing.sm,
+    padding: spacing.md, marginBottom: spacing.sm,
   },
-  movIcon: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
-  movConcepto: { fontSize: 12, fontWeight: '600', color: colors.text },
-  movFecha: { fontSize: 10, color: colors.textMuted, marginTop: 1 },
-  movMonto: { fontSize: 14, fontWeight: '800' },
+  movConcepto: { fontSize: 13, fontWeight: '600', color: colors.text },
+  movFecha: { fontSize: 11, color: colors.textMuted, marginTop: 2 },
+  movMonto: { fontSize: 14, fontWeight: 'bold', marginLeft: spacing.sm },
   historyLink: {
-    flexDirection: 'row', alignItems: 'center', backgroundColor: colors.card,
-    borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, padding: spacing.md,
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
+    backgroundColor: colors.card, borderRadius: radius.md, borderWidth: 1,
+    borderColor: colors.border, padding: spacing.md, marginTop: spacing.xs,
   },
-  historyText: { flex: 1, fontSize: 13, fontWeight: '600', color: colors.text, marginLeft: spacing.sm },
+  historyText: { fontSize: 14, fontWeight: '600', color: colors.primary },
 });

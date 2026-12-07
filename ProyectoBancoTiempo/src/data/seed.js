@@ -3,10 +3,10 @@
 
 export const usuarios = [
   {
-    id: 'u1', iniciales: 'AM', nombre: 'Ana Martínez', correo: 'ana.martinez@correo.mx',
+    id: 'u1', iniciales: 'HC', nombre: 'Haziel Cornejo', correo: 'haziel.cornejo@correo.mx',
     telefono: '55 2468 1837', contrasena: '12345678', rol: 'Usuario general',
     estado: 'Activo', ubicacion: 'Centro, Querétaro', fechaRegistro: '2026-10-01',
-    bio: 'Diseñadora gráfica y fotógrafa aficionada. Me encanta enseñar lo que sé.',
+    bio: 'Diseñador gráfico y fotógrafo aficionado. Me encanta enseñar lo que sé.',
   },
   {
     id: 'u2', iniciales: 'CM', nombre: 'Carlos Mendoza', correo: 'carlos.mendoza@correo.mx',
@@ -21,10 +21,10 @@ export const usuarios = [
     bio: 'Ingeniero en sistemas. Reparo laptops y doy asesorías de inglés.',
   },
   {
-    id: 'u4', iniciales: 'LH', nombre: 'Lucía Hernández', correo: 'lucia.hernandez@correo.mx',
+    id: 'u4', iniciales: 'FO', nombre: 'Francisco Olvera', correo: 'francisco.olvera@correo.mx',
     telefono: '55 7712 4400', contrasena: '12345678', rol: 'Administrador',
     estado: 'Activo', ubicacion: 'Centro, Querétaro', fechaRegistro: '2026-08-30',
-    bio: 'Administradora de la comunidad e instructora de yoga.',
+    bio: 'Administrador de la comunidad e instructor de yoga.',
   },
   {
     id: 'u5', iniciales: 'PS', nombre: 'Paola Sánchez', correo: 'paola.sanchez@correo.mx',
@@ -95,12 +95,12 @@ export const movimientos = [
   { id: 'm6', usuarioId: 'u6', monto: 5, concepto: 'Créditos de bienvenida', fecha: '2026-10-10' },
   { id: 'm7', usuarioId: 'u1', monto: -2, concepto: 'Pago a Sofía Ríos · Jardinería básica', fecha: '2026-10-28' },
   { id: 'm8', usuarioId: 'u6', monto: 2, concepto: 'Ingreso por Jardinería básica', fecha: '2026-10-28' },
-  { id: 'm9', usuarioId: 'u2', monto: -2, concepto: 'Pago a Ana Martínez · Diseño de logo', fecha: '2026-11-04' },
+  { id: 'm9', usuarioId: 'u2', monto: -2, concepto: 'Pago a Haziel Cornejo · Diseño de logo', fecha: '2026-11-04' },
   { id: 'm10', usuarioId: 'u1', monto: 2, concepto: 'Ingreso por Diseño de logo', fecha: '2026-11-04' },
   { id: 'm11', usuarioId: 'u1', monto: -1.5, concepto: 'Pago a Diego Ramírez · Reparación de laptop', fecha: '2026-11-03' },
   { id: 'm12', usuarioId: 'u3', monto: 1.5, concepto: 'Ingreso por Reparación de laptop', fecha: '2026-11-03' },
   { id: 'm13', usuarioId: 'u4', monto: 1, concepto: 'Ingreso por Yoga para principiantes', fecha: '2026-11-01' },
-  { id: 'm14', usuarioId: 'u6', monto: -1, concepto: 'Pago a Lucía Hernández · Yoga para principiantes', fecha: '2026-11-01' },
+  { id: 'm14', usuarioId: 'u6', monto: -1, concepto: 'Pago a Francisco Olvera · Yoga para principiantes', fecha: '2026-11-01' },
   { id: 'm15', usuarioId: 'u3', monto: 1, concepto: 'Ingreso por Conversación en inglés', fecha: '2026-10-20' },
   { id: 'm16', usuarioId: 'u2', monto: -1, concepto: 'Pago a Diego Ramírez · Conversación en inglés', fecha: '2026-10-20' },
   { id: 'm17', usuarioId: 'u2', monto: 2, concepto: 'Ingreso por Clases de guitarra', fecha: '2026-11-06' },

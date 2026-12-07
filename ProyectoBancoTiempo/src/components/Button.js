@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
   },
   filled: { backgroundColor: colors.primary },
-  outline: { backgroundColor: colors.card, borderWidth: 1.5, borderColor: colors.primary },
+  outline: { backgroundColor: colors.primarySoft, borderWidth: 1.5, borderColor: colors.primary },
   outlineDanger: { borderColor: colors.danger },
   danger: { backgroundColor: colors.danger },
   disabled: { opacity: 0.45 },

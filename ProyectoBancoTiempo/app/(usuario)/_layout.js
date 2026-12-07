@@ -7,8 +7,8 @@ export default function UsuarioTabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.textMuted,
+        tabBarActiveTintColor: colors.accent,
+        tabBarInactiveTintColor: colors.primary,
         tabBarStyle: {
           backgroundColor: colors.card,
           borderTopColor: colors.border,

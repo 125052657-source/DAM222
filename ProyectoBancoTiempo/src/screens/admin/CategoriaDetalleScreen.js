@@ -45,29 +45,15 @@ export default function CategoriaDetalleScreen() {
     <Screen>
       <AdminHeader title="Detalle de categoría" back />
 
-      <View style={styles.hero}>
-        <View style={styles.iconBig}>
-          <Ionicons name={categoria.icono} size={32} color="#FFFFFF" />
-        </View>
-        <Text style={styles.nombre}>{categoria.nombre}</Text>
-        <Text style={styles.desc}>{categoria.descripcion}</Text>
-        <View style={styles.badges}>
+      <View style={styles.card}>
+        <View style={styles.topRow}>
+          <Text style={styles.nombre}>{categoria.nombre}</Text>
           <Badge label={categoria.activa ? 'Activa' : 'Inactiva'} tone={categoria.activa ? 'success' : 'warning'} />
-          <View style={{ width: 6 }} />
-          <Badge label={`${habilidades.length} habilidades`} tone="info" />
         </View>
-      </View>
-
-      <View style={styles.stats}>
-        <View style={styles.stat}>
-          <Text style={styles.statValue}>{habilidades.length}</Text>
-          <Text style={styles.statLabel}>Habilidades</Text>
-        </View>
-        <View style={styles.divider} />
-        <View style={styles.stat}>
-          <Text style={styles.statValue}>{servicios.length}</Text>
-          <Text style={styles.statLabel}>Servicios activos</Text>
-        </View>
+        <Text style={styles.desc}>{categoria.descripcion || 'Sin descripción.'}</Text>
+        <View style={styles.linea} />
+        <DetailRow label="Habilidades" value={String(habilidades.length)} />
+        <DetailRow label="Servicios activos" value={String(servicios.length)} />
       </View>
 
       <SectionTitle
@@ -127,38 +113,23 @@ export default function CategoriaDetalleScreen() {
 }
 
 const styles = StyleSheet.create({
-  hero: {
-    backgroundColor: colors.admin, borderRadius: radius.lg, padding: spacing.lg,
-  },
-  iconBig: {
-    width: 60, height: 60, borderRadius: radius.md, backgroundColor: 'rgba(255,255,255,0.18)',
-    alignItems: 'center', justifyContent: 'center',
-  },
-  nombre: { fontSize: 23, fontWeight: '800', color: '#FFFFFF', marginTop: spacing.md },
-  desc: { fontSize: 12, color: '#E0E7FF', marginTop: 2, lineHeight: 18 },
-  badges: { flexDirection: 'row', marginTop: spacing.md },
-  stats: {
-    flexDirection: 'row', alignItems: 'center', backgroundColor: colors.card,
-    borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border,
-    padding: spacing.md, marginTop: spacing.sm + 4,
-  },
-  stat: { flex: 1, alignItems: 'center' },
-  statValue: { fontSize: 20, fontWeight: '800', color: colors.admin },
-  statLabel: { fontSize: 10, color: colors.textMuted, marginTop: 1 },
-  divider: { width: 1, height: 26, backgroundColor: colors.border },
+  topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 },
+  nombre: { fontSize: 18, fontWeight: 'bold', color: colors.text, flex: 1, marginRight: spacing.sm },
+  desc: { fontSize: 13, color: colors.textMuted, lineHeight: 19 },
+  linea: { height: 1, backgroundColor: colors.border, marginVertical: spacing.sm },
   item: {
     flexDirection: 'row', alignItems: 'center', backgroundColor: colors.card,
     borderRadius: radius.md, borderWidth: 1, borderColor: colors.border,
     padding: spacing.sm + 4, marginBottom: spacing.sm,
   },
   itemIcon: {
-    width: 36, height: 36, borderRadius: 10, backgroundColor: colors.adminSoft,
+    width: 34, height: 34, borderRadius: 8, backgroundColor: colors.adminSoft,
     alignItems: 'center', justifyContent: 'center', marginRight: spacing.sm + 4,
   },
-  itemTitle: { fontSize: 13, fontWeight: '700', color: colors.text },
-  itemSub: { fontSize: 10, color: colors.textMuted, marginTop: 1 },
+  itemTitle: { fontSize: 14, fontWeight: '600', color: colors.text },
+  itemSub: { fontSize: 11, color: colors.textMuted, marginTop: 1 },
   card: {
     backgroundColor: colors.card, borderRadius: radius.lg, borderWidth: 1,
-    borderColor: colors.border, paddingHorizontal: spacing.md, paddingVertical: spacing.xs,
+    borderColor: colors.border, padding: spacing.md, marginBottom: spacing.sm,
   },
 });

@@ -1,5 +1,5 @@
-import React from 'react';
-import { View, Text, Pressable, StyleSheet } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, Pressable, StyleSheet, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import UserScreen from '../../components/UserScreen';
@@ -7,21 +7,28 @@ import Header from '../../components/Header';
 import Avatar from '../../components/Avatar';
 import EmptyState from '../../components/EmptyState';
 import MenuRow from '../../components/MenuRow';
+import Button from '../../components/Button';
+import ConfirmDialog from '../../components/ConfirmDialog';
 import { colors, radius, spacing } from '../../theme';
 import { useData } from '../../context/DataContext';
 
 export default function MiPerfilScreen() {
   const {
-    usuarioActual, usuarioPorId, saldoUsuario, promedioUsuario,
-    calificacionesDeUsuario, serviciosDeUsuario, favoritosDeUsuario, cerrarSesion,
+    usuarioActual, usuarios, saldoUsuario, promedioUsuario,
+    calificacionesDeUsuario, serviciosDeUsuario, favoritosDeUsuario,
+    cerrarSesion, eliminarUsuario,
   } = useData();
-  const usuario = usuarioActual || usuarioPorId('u1');
+  const [confirmarEliminar, setConfirmarEliminar] = useState(false);
+
+  const usuario = usuarioActual || usuarios[0] || null;
 
   if (!usuario) {
     return (
       <UserScreen>
         <Header title="Mi perfil" />
-        <EmptyState title="Sesión cerrada" text="Inicia sesión para ver tu perfil." />
+        <EmptyState title="Sin perfil activo" text="Inicia sesión o agrega un nuevo perfil." />
+        <Button label="Agregar perfil de usuario" onPress={() => router.push('/registro')} />
+        <Button label="Iniciar sesión" variant="outline" onPress={() => router.replace('/iniciar-sesion')} />
       </UserScreen>
     );
   }
@@ -33,6 +40,15 @@ export default function MiPerfilScreen() {
 
   const salir = () => {
     cerrarSesion();
+    if (router.canDismiss()) router.dismissAll();
+    router.replace('/');
+  };
+
+  const borrarMiPerfil = () => {
+    eliminarUsuario(usuario.id);
+    cerrarSesion();
+    setConfirmarEliminar(false);
+    Alert.alert('Perfil eliminado', 'Tu perfil se eliminó de la base de datos.');
     if (router.canDismiss()) router.dismissAll();
     router.replace('/');
   };
@@ -99,10 +115,25 @@ export default function MiPerfilScreen() {
         onPress={() => router.push('/calificaciones')}
       />
 
+      <Button
+        label="Eliminar mi perfil"
+        variant="danger"
+        onPress={() => setConfirmarEliminar(true)}
+      />
+
       <Pressable style={styles.logout} onPress={salir}>
-        <Ionicons name="log-out-outline" size={18} color={colors.danger} />
+        <Ionicons name="log-out-outline" size={18} color={colors.primary} />
         <Text style={styles.logoutText}>Cerrar sesión</Text>
       </Pressable>
+
+      <ConfirmDialog
+        visible={confirmarEliminar}
+        title="Eliminar perfil"
+        message={`¿Seguro que deseas eliminar el perfil de ${usuario.nombre}?`}
+        confirmLabel="Sí, eliminar"
+        onConfirm={borrarMiPerfil}
+        onCancel={() => setConfirmarEliminar(false)}
+      />
     </UserScreen>
   );
 }
@@ -116,7 +147,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     padding: spacing.md,
   },
-  name: { fontSize: 19, fontWeight: 'bold', color: colors.text, marginTop: spacing.sm },
+  name: { fontSize: 19, fontWeight: 'bold', color: colors.primary, marginTop: spacing.sm },
   meta: { fontSize: 12, color: colors.textMuted, marginTop: 2 },
   stats: {
     flexDirection: 'row',
@@ -129,7 +160,7 @@ const styles = StyleSheet.create({
     marginTop: spacing.sm,
   },
   stat: { flex: 1, alignItems: 'center' },
-  statValue: { fontSize: 18, fontWeight: 'bold', color: colors.primary },
+  statValue: { fontSize: 18, fontWeight: 'bold', color: colors.accent },
   statLabel: { fontSize: 11, color: colors.textMuted, marginTop: 2 },
   statDivider: { width: 1, height: 24, backgroundColor: colors.border },
   bioCard: {
@@ -149,5 +180,5 @@ const styles = StyleSheet.create({
     marginTop: spacing.sm,
     paddingVertical: spacing.md,
   },
-  logoutText: { fontSize: 14, fontWeight: '600', color: colors.danger, marginLeft: 6 },
+  logoutText: { fontSize: 14, fontWeight: '600', color: colors.primary, marginLeft: 6 },
 });

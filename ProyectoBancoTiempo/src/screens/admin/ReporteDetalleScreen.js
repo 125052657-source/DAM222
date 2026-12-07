@@ -58,20 +58,13 @@ export default function ReporteDetalleScreen() {
     <Screen>
       <AdminHeader title="Detalle del reporte" back />
 
-      <View style={styles.hero}>
-        <View style={styles.heroTop}>
-          <View style={styles.iconBig}>
-            <Ionicons name="flag-outline" size={26} color="#FFFFFF" />
-          </View>
+      <View style={styles.card}>
+        <View style={styles.topRow}>
+          <Text style={styles.tipo}>{reporte.tipo}</Text>
           <Badge label={reporte.estado} tone={tono(reporte.estado)} />
         </View>
-        <Text style={styles.tipo}>{reporte.tipo}</Text>
         <Text style={styles.fecha}>Reportado el {reporte.fecha}</Text>
-      </View>
-
-      <SectionTitle title="Motivo" />
-      <View style={styles.motivoCard}>
-        <Ionicons name="document-text-outline" size={18} color={colors.danger} />
+        <View style={styles.separador} />
         <Text style={styles.motivo}>{reporte.motivo}</Text>
       </View>
 
@@ -120,18 +113,9 @@ export default function ReporteDetalleScreen() {
         />
       ) : null}
 
-      <InfoBox
-        tone={reporte.estado === 'Resuelto' ? 'success' : 'warning'}
-        text={
-          reporte.estado === 'Resuelto'
-            ? 'Este reporte ya fue atendido. Puedes consultarlo como historial.'
-            : 'Revisa la evidencia, conversa con las personas involucradas y documenta la decisión.'
-        }
-      />
-
-      <AdminButton label="Marcar en revisión" variant="outline" icon="eye-outline" onPress={() => cambiar('En revisión')} />
-      <AdminButton label="Marcar como resuelto" icon="checkmark-done-outline" onPress={() => cambiar('Resuelto')} />
-      <AdminButton label="Eliminar reporte" variant="danger" icon="trash-outline" onPress={() => setConfirmar(true)} />
+      <AdminButton label="Marcar en revisión" variant="outline" onPress={() => cambiar('En revisión')} />
+      <AdminButton label="Marcar como resuelto" onPress={() => cambiar('Resuelto')} />
+      <AdminButton label="Eliminar reporte" variant="danger" onPress={() => setConfirmar(true)} />
 
       <ConfirmDialog
         visible={confirmar}
@@ -146,32 +130,23 @@ export default function ReporteDetalleScreen() {
 }
 
 const styles = StyleSheet.create({
-  hero: { backgroundColor: colors.danger, borderRadius: radius.lg, padding: spacing.lg },
-  heroTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  iconBig: {
-    width: 52, height: 52, borderRadius: radius.md, backgroundColor: 'rgba(255,255,255,0.18)',
-    alignItems: 'center', justifyContent: 'center',
-  },
-  tipo: { fontSize: 22, fontWeight: '800', color: '#FFFFFF', marginTop: spacing.md },
-  fecha: { fontSize: 11, color: '#FEE2E2', marginTop: 2 },
-  motivoCard: {
-    flexDirection: 'row', backgroundColor: colors.dangerSoft, borderRadius: radius.md,
-    padding: spacing.md,
-  },
-  motivo: { flex: 1, fontSize: 13, color: colors.text, lineHeight: 19, marginLeft: spacing.sm },
+  topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 2 },
+  tipo: { fontSize: 18, fontWeight: 'bold', color: colors.text, flex: 1, marginRight: spacing.sm },
+  fecha: { fontSize: 12, color: colors.textMuted },
+  motivo: { fontSize: 14, color: colors.text, lineHeight: 20 },
   card: {
     backgroundColor: colors.card, borderRadius: radius.lg, borderWidth: 1,
-    borderColor: colors.border, padding: spacing.md,
+    borderColor: colors.border, padding: spacing.md, marginBottom: spacing.sm,
   },
   persona: { flexDirection: 'row', alignItems: 'center' },
-  personaRol: { fontSize: 10, color: colors.textMuted },
-  personaNombre: { fontSize: 14, fontWeight: '700', color: colors.text },
+  personaRol: { fontSize: 11, color: colors.textMuted },
+  personaNombre: { fontSize: 14, fontWeight: '600', color: colors.text },
   separador: { height: 1, backgroundColor: colors.border, marginVertical: spacing.sm + 2 },
   verBtn: {
-    borderWidth: 1, borderColor: colors.admin, borderRadius: radius.pill,
+    borderWidth: 1, borderColor: colors.admin, borderRadius: radius.sm,
     paddingHorizontal: spacing.md, paddingVertical: 5,
   },
-  verText: { fontSize: 11, fontWeight: '700', color: colors.admin },
+  verText: { fontSize: 12, fontWeight: '600', color: colors.admin },
   cardInfo: {
     backgroundColor: colors.card, borderRadius: radius.lg, borderWidth: 1,
     borderColor: colors.border, paddingHorizontal: spacing.md, paddingVertical: spacing.xs,

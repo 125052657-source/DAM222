@@ -12,15 +12,12 @@ npm start          # Expo: abre en Android, iOS o Expo Go
 npm run web        # Versión web en el navegador
 ```
 
-## Cuentas de demostración
+## Cuentas de acceso
 
 | Rol | Correo | Contraseña |
 |---|---|---|
-| Usuario general (Ana Martínez) | ana.martinez@correo.mx | 12345678 |
-| Administradora (Lucía Hernández) | lucia.hernandez@correo.mx | 12345678 |
-
-La pantalla de inicio de sesión también tiene botones de **acceso rápido** para
-entrar como Ana o como Lucía sin escribir credenciales.
+| Usuario general (Haziel Cornejo) | haziel.cornejo@correo.mx | 12345678 |
+| Administrador (Francisco Olvera) | francisco.olvera@correo.mx | 12345678 |
 
 ## 34 pantallas incluidas
 

@@ -44,34 +44,15 @@ export default function HabilidadDetalleScreen() {
     <Screen>
       <AdminHeader title="Detalle de habilidad" back />
 
-      <View style={styles.hero}>
-        <View style={styles.iconBig}>
-          <Ionicons name={categoria ? categoria.icono : 'pricetag-outline'} size={30} color="#FFFFFF" />
-        </View>
-        <Text style={styles.nombre}>{habilidad.nombre}</Text>
-        <Text style={styles.cat}>{categoria ? categoria.nombre : 'Sin categoría'}</Text>
-        <View style={styles.badges}>
-          <Badge label={`Nivel ${habilidad.nivel}`} tone="info" />
-          <View style={{ width: 6 }} />
-          <Badge label={`${relacionados.length} servicios`} tone="success" />
-        </View>
-      </View>
-
-      <SectionTitle title="Descripción" />
       <View style={styles.card}>
+        <View style={styles.topRow}>
+          <Text style={styles.nombre}>{habilidad.nombre}</Text>
+          <Badge label={habilidad.nivel} tone="info" />
+        </View>
         <Text style={styles.desc}>{habilidad.descripcion || 'Sin descripción registrada.'}</Text>
-      </View>
-
-      <SectionTitle title="Información" />
-      <View style={styles.card}>
-        <DetailRow label="Categoría" value={categoria ? categoria.nombre : 'Sin categoría'} icon="albums-outline" tone="admin" />
-        <DetailRow label="Nivel" value={habilidad.nivel} icon="stats-chart-outline" tone="admin" />
-        <DetailRow
-          label="Categoría activa"
-          value={categoria ? (categoria.activa ? 'Sí' : 'No') : '—'}
-          icon="toggle-outline"
-          tone="admin"
-        />
+        <View style={styles.linea} />
+        <DetailRow label="Categoría" value={categoria ? categoria.nombre : 'Sin categoría'} />
+        <DetailRow label="Servicios vinculados" value={String(relacionados.length)} />
       </View>
 
       <SectionTitle
@@ -121,28 +102,23 @@ export default function HabilidadDetalleScreen() {
 }
 
 const styles = StyleSheet.create({
-  hero: { backgroundColor: colors.admin, borderRadius: radius.lg, padding: spacing.lg },
-  iconBig: {
-    width: 58, height: 58, borderRadius: radius.md, backgroundColor: 'rgba(255,255,255,0.18)',
-    alignItems: 'center', justifyContent: 'center',
-  },
-  nombre: { fontSize: 23, fontWeight: '800', color: '#FFFFFF', marginTop: spacing.md },
-  cat: { fontSize: 12, color: '#E0E7FF', marginTop: 2 },
-  badges: { flexDirection: 'row', marginTop: spacing.md },
+  topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 },
+  nombre: { fontSize: 18, fontWeight: 'bold', color: colors.text, flex: 1, marginRight: spacing.sm },
+  linea: { height: 1, backgroundColor: colors.border, marginVertical: spacing.sm },
   card: {
     backgroundColor: colors.card, borderRadius: radius.lg, borderWidth: 1,
-    borderColor: colors.border, paddingHorizontal: spacing.md, paddingVertical: spacing.xs,
+    borderColor: colors.border, padding: spacing.md, marginBottom: spacing.sm,
   },
-  desc: { fontSize: 13, color: colors.text, lineHeight: 19, paddingVertical: spacing.sm },
+  desc: { fontSize: 13, color: colors.textMuted, lineHeight: 19 },
   item: {
     flexDirection: 'row', alignItems: 'center', backgroundColor: colors.card,
     borderRadius: radius.md, borderWidth: 1, borderColor: colors.border,
     padding: spacing.sm + 4, marginBottom: spacing.sm,
   },
   itemIcon: {
-    width: 36, height: 36, borderRadius: 10, backgroundColor: colors.adminSoft,
+    width: 34, height: 34, borderRadius: 8, backgroundColor: colors.adminSoft,
     alignItems: 'center', justifyContent: 'center', marginRight: spacing.sm + 4,
   },
-  itemTitle: { fontSize: 12, fontWeight: '700', color: colors.text },
-  itemSub: { fontSize: 10, color: colors.textMuted, marginTop: 1 },
+  itemTitle: { fontSize: 14, fontWeight: '600', color: colors.text },
+  itemSub: { fontSize: 11, color: colors.textMuted, marginTop: 1 },
 });

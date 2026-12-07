@@ -7,8 +7,8 @@ export default function AdminTabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: colors.admin,
-        tabBarInactiveTintColor: colors.textMuted,
+        tabBarActiveTintColor: colors.accent,
+        tabBarInactiveTintColor: colors.primary,
         tabBarStyle: {
           backgroundColor: colors.card,
           borderTopColor: colors.border,

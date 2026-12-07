@@ -12,7 +12,7 @@ export default function BienvenidaScreen() {
       <View style={styles.wrap}>
         <View style={styles.card}>
           <View style={styles.logoBox}>
-            <Ionicons name="time-outline" size={38} color={colors.primary} />
+            <Ionicons name="time-outline" size={38} color={colors.accent} />
           </View>
           <Text style={styles.title}>Banco de Tiempo</Text>
           <Text style={styles.subtitle}>
@@ -27,6 +27,8 @@ export default function BienvenidaScreen() {
               onPress={() => router.push('/registro')}
             />
           </View>
+
+          <Text style={styles.license}>Licencia MIT · Uso comunitario</Text>
         </View>
       </View>
     </Screen>
@@ -48,12 +50,14 @@ const styles = StyleSheet.create({
     width: 68,
     height: 68,
     borderRadius: 18,
-    backgroundColor: colors.primarySoft,
+    backgroundColor: colors.accentSoft,
+    borderWidth: 1,
+    borderColor: colors.accent,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: spacing.md,
   },
-  title: { fontSize: 26, fontWeight: 'bold', color: colors.text, textAlign: 'center' },
+  title: { fontSize: 26, fontWeight: 'bold', color: colors.primary, textAlign: 'center' },
   subtitle: {
     fontSize: 14,
     color: colors.textMuted,
@@ -63,4 +67,5 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   actions: { width: '100%' },
+  license: { fontSize: 11, color: colors.textMuted, marginTop: spacing.md },
 });

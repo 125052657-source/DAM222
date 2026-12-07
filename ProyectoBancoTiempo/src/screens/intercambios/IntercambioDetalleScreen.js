@@ -60,67 +60,16 @@ export default function IntercambioDetalleScreen() {
     <Screen>
       <Header title="Detalle del intercambio" back />
 
-      <View style={styles.hero}>
-        <View style={styles.heroTop}>
-          <Badge label={intercambio.estado} tone={completado ? 'success' : 'info'} />
-          <Text style={styles.fecha}>{intercambio.fecha}</Text>
-        </View>
-        <Text style={styles.heroTitle}>{servicio ? servicio.titulo : 'Intercambio de tiempo'}</Text>
-        <Text style={styles.heroSub}>{intercambio.horas} horas · {intercambio.horas} créditos de tiempo</Text>
-      </View>
-
-      <Text style={styles.section}>Participantes</Text>
       <View style={styles.card}>
-        <View style={styles.personas}>
-          <View style={styles.persona}>
-            <Avatar initials={a ? a.iniciales : '??'} size={44} />
-            <Text style={styles.personaNombre}>{a ? a.nombre : '—'}</Text>
-            <View style={styles.estadoFila}>
-              <Ionicons
-                name={intercambio.confirmadoA ? 'checkmark-circle' : 'ellipse-outline'}
-                size={13}
-                color={intercambio.confirmadoA ? colors.success : colors.textMuted}
-              />
-              <Text style={styles.estadoTexto}>{intercambio.confirmadoA ? 'Confirmó' : 'Sin confirmar'}</Text>
-            </View>
-          </View>
-          <Ionicons name="swap-horizontal-outline" size={24} color={colors.admin} />
-          <View style={styles.persona}>
-            <Avatar initials={b ? b.iniciales : '??'} size={44} />
-            <Text style={styles.personaNombre}>{b ? b.nombre : '—'}</Text>
-            <View style={styles.estadoFila}>
-              <Ionicons
-                name={intercambio.confirmadoB ? 'checkmark-circle' : 'ellipse-outline'}
-                size={13}
-                color={intercambio.confirmadoB ? colors.success : colors.textMuted}
-              />
-              <Text style={styles.estadoTexto}>{intercambio.confirmadoB ? 'Confirmó' : 'Sin confirmar'}</Text>
-            </View>
-          </View>
+        <View style={styles.topRow}>
+          <Text style={styles.title}>{servicio ? servicio.titulo : 'Intercambio de tiempo'}</Text>
+          <Badge label={intercambio.estado} tone={completado ? 'success' : 'info'} />
         </View>
+        <Text style={styles.sub}>{intercambio.horas} horas · {intercambio.fecha}</Text>
+        <View style={styles.linea} />
+        <DetailRow label="Solicitante" value={`${a ? a.nombre : '—'} (${intercambio.confirmadoA ? 'Confirmó' : 'Pendiente'})`} />
+        <DetailRow label="Proveedor" value={`${b ? b.nombre : '—'} (${intercambio.confirmadoB ? 'Confirmó' : 'Pendiente'})`} />
       </View>
-
-      <Text style={styles.section}>Datos del intercambio</Text>
-      <View style={styles.detalles}>
-        <DetailRow label="Servicio" value={servicio ? servicio.titulo : '—'} icon="pricetag-outline" />
-        <DetailRow label="Quién recibe" value={a ? a.nombre : '—'} icon="person-outline" />
-        <DetailRow label="Quién ofrece" value={b ? b.nombre : '—'} icon="person-outline" />
-        <DetailRow label="Horas" value={`${intercambio.horas} h`} icon="timer-outline" />
-      </View>
-
-      {!completado ? (
-        <InfoBox
-          tone={ambas ? 'success' : 'info'}
-          title={ambas ? 'Listos para completar' : 'Confirmación pendiente'}
-          text={
-            ambas
-              ? 'Ambas personas confirmaron. Al completar se mueven los créditos automáticamente.'
-              : 'Cada persona debe confirmar que la sesión se realizó para poder cerrar el intercambio.'
-          }
-        />
-      ) : (
-        <InfoBox tone="success" text="Este intercambio ya se completó y los créditos fueron transferidos." />
-      )}
 
       {!completado && (soyA || soyB) && !miConfirmacion ? (
         <Button label="Confirmar que se realizó" icon="checkmark-done-outline" onPress={confirmarYo} />
@@ -173,25 +122,12 @@ export default function IntercambioDetalleScreen() {
 }
 
 const styles = StyleSheet.create({
-  hero: {
-    backgroundColor: colors.admin, borderRadius: radius.lg, padding: spacing.lg,
-  },
-  heroTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  fecha: { fontSize: 11, color: '#E0E7FF' },
-  heroTitle: { fontSize: 22, fontWeight: '800', color: '#FFFFFF', marginTop: spacing.md },
-  heroSub: { fontSize: 12, color: '#E0E7FF', marginTop: 2 },
-  section: { fontSize: 14, fontWeight: '700', color: colors.text, marginTop: spacing.md, marginBottom: spacing.sm },
   card: {
     backgroundColor: colors.card, borderRadius: radius.lg, borderWidth: 1,
-    borderColor: colors.border, padding: spacing.md,
+    borderColor: colors.border, padding: spacing.md, marginBottom: spacing.sm + 4,
   },
-  personas: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around' },
-  persona: { alignItems: 'center', flex: 1 },
-  personaNombre: { fontSize: 12, fontWeight: '700', color: colors.text, marginTop: 4, textAlign: 'center' },
-  estadoFila: { flexDirection: 'row', alignItems: 'center', marginTop: 2 },
-  estadoTexto: { fontSize: 9, color: colors.textMuted, marginLeft: 3 },
-  detalles: {
-    backgroundColor: colors.card, borderRadius: radius.lg, borderWidth: 1,
-    borderColor: colors.border, paddingHorizontal: spacing.md, paddingVertical: spacing.xs,
-  },
+  topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 },
+  title: { fontSize: 17, fontWeight: 'bold', color: colors.text, flex: 1, marginRight: spacing.sm },
+  sub: { fontSize: 12, color: colors.textMuted },
+  linea: { height: 1, backgroundColor: colors.border, marginVertical: spacing.sm },
 });

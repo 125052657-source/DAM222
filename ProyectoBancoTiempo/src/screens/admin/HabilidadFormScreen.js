@@ -83,11 +83,7 @@ export default function HabilidadFormScreen() {
         placeholder="¿Qué incluye esta habilidad? ¿Para quién es?"
       />
 
-      <InfoBox
-        text="Las habilidades permiten relacionar los servicios con una categoría. Un servicio siempre debe tener una habilidad."
-      />
-
-      <AdminButton label={editando ? 'Guardar cambios' : 'Crear habilidad'} icon="checkmark-circle-outline" onPress={guardar} />
+      <AdminButton label={editando ? 'Guardar cambios' : 'Crear habilidad'} onPress={guardar} />
       <AdminButton label="Cancelar" variant="outline" onPress={() => router.back()} />
     </Screen>
   );

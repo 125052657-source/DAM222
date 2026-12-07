@@ -19,7 +19,7 @@ const styles = StyleSheet.create({
     width: '48%', backgroundColor: colors.card, borderRadius: radius.md, borderWidth: 1,
     borderColor: colors.border, padding: spacing.md, marginBottom: spacing.sm + 4,
   },
-  valor: { fontSize: 22, fontWeight: 'bold', color: colors.text, marginTop: spacing.xs },
+  valor: { fontSize: 22, fontWeight: 'bold', color: colors.primary, marginTop: spacing.xs },
   etiqueta: { fontSize: 12, color: colors.textMuted },
 });
 

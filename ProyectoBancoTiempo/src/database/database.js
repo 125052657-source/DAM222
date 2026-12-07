@@ -125,7 +125,26 @@ async function crearTablas(db) {
 
 async function sembrarDatosIniciales(db) {
   const row = await db.getFirstAsync('SELECT COUNT(*) AS total FROM usuarios');
-  if (row && row.total > 0) return;
+  if (row && row.total > 0) {
+    // Migrar cuentas base si existía una versión previa de la BD local
+    await db.runAsync(
+      `UPDATE usuarios SET iniciales = 'HC', nombre = 'Haziel Cornejo', correo = 'haziel.cornejo@correo.mx'
+       WHERE id = 'u1' AND correo = 'ana.martinez@correo.mx'`
+    );
+    await db.runAsync(
+      `UPDATE usuarios SET iniciales = 'FO', nombre = 'Francisco Olvera', correo = 'francisco.olvera@correo.mx'
+       WHERE id = 'u4' AND correo = 'lucia.hernandez@correo.mx'`
+    );
+    await db.runAsync(
+      `UPDATE movimientos SET concepto = 'Pago a Haziel Cornejo · Diseño de logo'
+       WHERE id = 'm9' AND concepto LIKE '%Ana Martínez%'`
+    );
+    await db.runAsync(
+      `UPDATE movimientos SET concepto = 'Pago a Francisco Olvera · Yoga para principiantes'
+       WHERE id = 'm14' AND concepto LIKE '%Lucía Hernández%'`
+    );
+    return;
+  }
 
   await db.withTransactionAsync(async () => {
     for (const u of seed.usuarios) {

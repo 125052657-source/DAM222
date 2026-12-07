@@ -135,9 +135,7 @@ export default function ServicioFormScreen() {
         />
       </View>
 
-      <InfoBox text="Los servicios con estado «En revisión» serán revisados por la administración antes de publicarse." />
-
-      <Button label={editando ? 'Guardar cambios' : 'Publicar servicio'} icon="checkmark-circle-outline" onPress={guardar} />
+      <Button label={editando ? 'Guardar cambios' : 'Publicar servicio'} onPress={guardar} />
       <Button label="Cancelar" variant="outline" onPress={() => router.back()} />
     </Screen>
   );

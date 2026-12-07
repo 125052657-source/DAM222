@@ -58,14 +58,14 @@ export default function RegistroScreen() {
       <Header title="Crear cuenta" back />
 
       <View style={styles.card}>
-        <Field label="Nombre completo *" value={nombre} onChangeText={setNombre} placeholder="Ana Martínez" />
+        <Field label="Nombre completo *" value={nombre} onChangeText={setNombre} placeholder="Haziel Cornejo" />
         <Field
           label="Correo electrónico *"
           value={correo}
           onChangeText={setCorreo}
           keyboardType="email-address"
           autoCapitalize="none"
-          placeholder="ana@correo.mx"
+          placeholder="haziel.cornejo@correo.mx"
         />
         <Field label="Teléfono" value={telefono} onChangeText={setTelefono} keyboardType="phone-pad" />
         <Field
@@ -78,8 +78,8 @@ export default function RegistroScreen() {
         <Field label="Ubicación" value={ubicacion} onChangeText={setUbicacion} placeholder="Centro, Querétaro" />
 
         <View style={styles.switchRow}>
-          <Text style={styles.switchTitle}>Acepto términos y privacidad</Text>
-          <Switch value={acepta} onValueChange={setAcepta} trackColor={{ true: colors.primary }} />
+          <Text style={styles.switchTitle}>Acepto licencia de uso (MIT) y términos</Text>
+          <Switch value={acepta} onValueChange={setAcepta} trackColor={{ false: colors.border, true: colors.accent }} />
         </View>
 
         <Button label="Registrarme" onPress={crearCuenta} />

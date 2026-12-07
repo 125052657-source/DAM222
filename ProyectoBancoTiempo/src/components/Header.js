@@ -26,7 +26,7 @@ export default function Header({ title, subtitle, back = false, onBack }) {
             hitSlop={10}
             style={styles.back}
           >
-            <Ionicons name="arrow-back" size={22} color={colors.text} />
+            <Ionicons name="arrow-back" size={22} color={colors.accent} />
           </Pressable>
         ) : null}
         <Text style={styles.title}>{title}</Text>
@@ -40,6 +40,6 @@ const styles = StyleSheet.create({
   box: { marginBottom: spacing.md },
   row: { flexDirection: 'row', alignItems: 'center' },
   back: { marginRight: spacing.sm, paddingVertical: 2 },
-  title: { fontSize: 23, fontWeight: 'bold', color: colors.text, flex: 1 },
+  title: { fontSize: 23, fontWeight: 'bold', color: colors.primary, flex: 1 },
   subtitle: { fontSize: 13, color: colors.textMuted, marginTop: 4 },
 });

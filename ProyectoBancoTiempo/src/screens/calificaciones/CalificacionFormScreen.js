@@ -144,15 +144,11 @@ export default function CalificacionFormScreen() {
         />
       </View>
 
-      <InfoBox
-        text="Las calificaciones son públicas y no se pueden editar después de enviarlas. Sé respetuoso y honesto."
-      />
-
       {yaCalifico ? (
         <InfoBox tone="warning" text="Ya enviaste una calificación para este intercambio." />
       ) : null}
 
-      <Button label="Publicar calificación" icon="star-outline" onPress={enviar} disabled={yaCalifico} />
+      <Button label="Publicar calificación" onPress={enviar} disabled={yaCalifico} />
       <Button label="Cancelar" variant="outline" onPress={() => router.back()} />
     </Screen>
   );

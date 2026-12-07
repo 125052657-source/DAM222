@@ -17,11 +17,11 @@ const accesos = [
 
 export default function InicioScreen() {
   const {
-    usuarioActual, saldoUsuario, promedioUsuario, servicios, usuarioPorId,
+    usuarioActual, usuarios, saldoUsuario, promedioUsuario, servicios, usuarioPorId,
     intercambiosDeUsuario, notificacionesDeUsuario, servicioPorId,
   } = useData();
 
-  const usuario = usuarioActual || usuarioPorId('u1');
+  const usuario = usuarioActual || usuarios[0] || null;
   const saldo = usuario ? saldoUsuario(usuario.id) : 0;
   const promedio = usuario ? promedioUsuario(usuario.id) : 0;
   const activos = usuario ? intercambiosDeUsuario(usuario.id).filter((i) => i.estado !== 'Completado') : [];
@@ -51,12 +51,13 @@ export default function InicioScreen() {
             {promedio ? `★ ${promedio.toFixed(1)}` : 'Sin reseñas'}
           </Text>
         </View>
+        <View style={styles.linea} />
         <View style={styles.heroActions}>
           <Pressable style={styles.heroBtn} onPress={() => router.push('/credito-form')}>
             <Text style={styles.heroBtnText}>Transferir</Text>
           </Pressable>
-          <Pressable style={styles.heroBtn} onPress={() => router.navigate('/creditos')}>
-            <Text style={styles.heroBtnText}>Historial</Text>
+          <Pressable style={styles.heroBtnOutline} onPress={() => router.navigate('/creditos')}>
+            <Text style={styles.heroBtnOutlineText}>Historial</Text>
           </Pressable>
         </View>
       </View>
@@ -116,34 +117,46 @@ const styles = StyleSheet.create({
   },
   dot: { position: 'absolute', top: 9, right: 9, width: 8, height: 8, borderRadius: 4, backgroundColor: colors.danger },
   saldoCard: {
-    backgroundColor: colors.primary,
+    backgroundColor: colors.card,
     borderRadius: radius.lg,
-    padding: spacing.md + 4,
+    borderWidth: 1,
+    borderColor: colors.border,
+    padding: spacing.md + 2,
     marginBottom: spacing.md,
   },
   saldoTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
-  saldoLabel: { fontSize: 12, color: '#DBEAFE' },
-  saldoValue: { fontSize: 28, fontWeight: 'bold', color: '#FFFFFF', marginTop: 2 },
-  repText: { fontSize: 13, fontWeight: '600', color: '#FFFFFF' },
-  heroActions: { flexDirection: 'row', marginTop: spacing.md, gap: spacing.sm },
+  saldoLabel: { fontSize: 12, color: colors.textMuted },
+  saldoValue: { fontSize: 26, fontWeight: 'bold', color: colors.primary, marginTop: 2 },
+  repText: { fontSize: 13, fontWeight: '600', color: colors.textMuted },
+  linea: { height: 1, backgroundColor: colors.border, marginVertical: spacing.sm + 2 },
+  heroActions: { flexDirection: 'row', gap: spacing.sm },
   heroBtn: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.accent,
     borderRadius: radius.sm,
     paddingHorizontal: 14,
     paddingVertical: 8,
   },
-  heroBtnText: { fontSize: 13, fontWeight: '600', color: colors.primary },
+  heroBtnText: { fontSize: 13, fontWeight: '600', color: '#FFFFFF' },
+  heroBtnOutline: {
+    backgroundColor: colors.primarySoft,
+    borderWidth: 1,
+    borderColor: colors.primary,
+    borderRadius: radius.sm,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+  },
+  heroBtnOutlineText: { fontSize: 13, fontWeight: '600', color: colors.primary },
   quickRow: { flexDirection: 'row', gap: spacing.sm },
   quick: {
     flex: 1, alignItems: 'center', backgroundColor: colors.card, borderRadius: radius.md,
     borderWidth: 1, borderColor: colors.border, paddingVertical: 12,
   },
-  quickText: { fontSize: 12, fontWeight: '600', color: colors.text, marginTop: 4 },
+  quickText: { fontSize: 12, fontWeight: '600', color: colors.primary, marginTop: 4 },
   exchange: {
     flexDirection: 'row', alignItems: 'center', backgroundColor: colors.card,
     borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, padding: spacing.md, marginBottom: spacing.sm,
   },
   exchangeTitle: { fontSize: 14, fontWeight: '600', color: colors.text },
   exchangeSub: { fontSize: 12, color: colors.textMuted, marginTop: 2 },
-  exchangeBadge: { fontSize: 12, fontWeight: '600', color: colors.primary, marginLeft: spacing.sm },
+  exchangeBadge: { fontSize: 12, fontWeight: '700', color: colors.accent, marginLeft: spacing.sm },
 });

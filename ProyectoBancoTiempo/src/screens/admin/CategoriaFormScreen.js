@@ -103,9 +103,7 @@ export default function CategoriaFormScreen() {
         ))}
       </View>
 
-      <InfoBox text="Si desactivas una categoría, sus servicios dejarán de mostrarse en las búsquedas de la comunidad." />
-
-      <AdminButton label={editando ? 'Guardar cambios' : 'Crear categoría'} icon="checkmark-circle-outline" onPress={guardar} />
+      <AdminButton label={editando ? 'Guardar cambios' : 'Crear categoría'} onPress={guardar} />
       <AdminButton label="Cancelar" variant="outline" onPress={() => router.back()} />
     </Screen>
   );

@@ -69,39 +69,34 @@ export default function ServicioDetalleScreen() {
     <Screen>
       <Header title={servicio.titulo} back />
 
-      <View style={styles.hero}>
-        <View style={styles.heroTop}>
-          <View style={styles.iconBig}>
-            <Ionicons name={categoria ? categoria.icono : 'pricetag-outline'} size={34} color="#FFFFFF" />
-          </View>
-          <Pressable style={styles.heart} onPress={() => toggleFavorito(servicio.id)}>
+      <View style={styles.card}>
+        <View style={styles.topRow}>
+          <Badge label={servicio.estado} tone={tonoEstado(servicio.estado)} />
+          <Pressable onPress={() => toggleFavorito(servicio.id)} hitSlop={8}>
             <Ionicons
               name={favorito ? 'heart' : 'heart-outline'}
               size={22}
-              color={favorito ? colors.danger : '#FFFFFF'}
+              color={favorito ? colors.danger : colors.textMuted}
             />
           </Pressable>
         </View>
-        <Text style={styles.heroTitle}>{servicio.titulo}</Text>
-        <Text style={styles.heroSub}>{categoria ? categoria.nombre : 'Sin categoría'}</Text>
-        <View style={styles.heroBadges}>
-          <Badge label={servicio.estado} tone={tonoEstado(servicio.estado)} />
-          <View style={{ width: 6 }} />
-          <Badge label={`${servicio.horas} h`} tone="info" />
-          <View style={{ width: 6 }} />
-          <Badge label={servicio.modalidad} tone="info" />
-        </View>
+        <Text style={styles.desc}>{servicio.descripcion || 'Sin descripción.'}</Text>
+        <View style={styles.linea} />
+        <DetailRow label="Categoría" value={categoria ? categoria.nombre : 'Sin categoría'} />
+        <DetailRow label="Duración" value={`${servicio.horas} horas`} />
+        <DetailRow label="Modalidad" value={servicio.modalidad} />
+        <DetailRow label="Publicado" value={servicio.fecha} />
       </View>
 
       {autor ? (
         <Pressable style={styles.author} onPress={() => router.push({ pathname: '/usuario-detalle', params: { id: autor.id } })}>
-          <Avatar initials={autor.iniciales} size={46} />
+          <Avatar initials={autor.iniciales} size={42} />
           <View style={{ flex: 1, marginLeft: spacing.sm + 4 }}>
             <Text style={styles.authorName}>{autor.nombre}</Text>
             <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 2 }}>
               <RatingStars value={promedio} size={13} />
               <Text style={styles.authorMeta}>
-                {promedio ? `${promedio.toFixed(1)} · ${resenas.length} reseñas` : 'Sin reseñas'}
+                {promedio ? `${promedio.toFixed(1)} (${resenas.length})` : 'Sin reseñas'}
               </Text>
             </View>
           </View>
@@ -109,27 +104,13 @@ export default function ServicioDetalleScreen() {
         </Pressable>
       ) : null}
 
-      <Text style={styles.section}>Descripción</Text>
-      <View style={styles.card}>
-        <Text style={styles.desc}>{servicio.descripcion || 'Sin descripción.'}</Text>
-      </View>
-
-      <Text style={styles.section}>Detalles</Text>
-      <View style={styles.card}>
-        <DetailRow label="Habilidad" value={servicio.titulo ? categoriaDeServicio(servicio)?.nombre : '—'} icon="pricetag-outline" />
-        <DetailRow label="Duración" value={`${servicio.horas} horas`} icon="timer-outline" />
-        <DetailRow label="Modalidad" value={servicio.modalidad} icon="videocam-outline" />
-        <DetailRow label="Publicado" value={servicio.fecha} icon="calendar-outline" />
-        <DetailRow label="Costo en créditos" value={`${servicio.horas} créditos de tiempo`} icon="swap-horizontal-outline" />
-      </View>
-
       {esMio || esAdmin ? (
         <>
-          <Button label="Editar servicio" icon="create-outline" onPress={() => router.push({ pathname: '/servicio-form', params: { id: servicio.id } })} />
-          <Button label="Eliminar servicio" variant="danger" icon="trash-outline" onPress={() => setConfirmar(true)} />
+          <Button label="Editar servicio" onPress={() => router.push({ pathname: '/servicio-form', params: { id: servicio.id } })} />
+          <Button label="Eliminar servicio" variant="danger" onPress={() => setConfirmar(true)} />
         </>
       ) : (
-        <Button label="Solicitar intercambio" icon="paper-plane-outline" onPress={solicitar} />
+        <Button label="Solicitar intercambio" onPress={solicitar} />
       )}
 
       {!esMio ? (
@@ -154,30 +135,18 @@ export default function ServicioDetalleScreen() {
 }
 
 const styles = StyleSheet.create({
-  hero: { backgroundColor: colors.primary, borderRadius: radius.lg, padding: spacing.lg },
-  heroTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
-  iconBig: {
-    width: 64, height: 64, borderRadius: radius.lg, backgroundColor: 'rgba(255,255,255,0.18)',
-    alignItems: 'center', justifyContent: 'center',
-  },
-  heart: {
-    width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.18)',
-    alignItems: 'center', justifyContent: 'center',
-  },
-  heroTitle: { fontSize: 23, fontWeight: '800', color: '#FFFFFF', marginTop: spacing.md },
-  heroSub: { fontSize: 12, color: '#C7D2FE', marginTop: 2 },
-  heroBadges: { flexDirection: 'row', flexWrap: 'wrap', marginTop: spacing.md },
+  topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: spacing.sm },
+  linea: { height: 1, backgroundColor: colors.border, marginVertical: spacing.sm },
   author: {
     flexDirection: 'row', alignItems: 'center', backgroundColor: colors.card,
-    borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border,
-    padding: spacing.md, marginTop: spacing.sm + 4,
+    borderRadius: radius.md, borderWidth: 1, borderColor: colors.border,
+    padding: spacing.md, marginBottom: spacing.sm,
   },
-  authorName: { fontSize: 14, fontWeight: '700', color: colors.text },
-  authorMeta: { fontSize: 11, color: colors.textMuted, marginLeft: spacing.xs + 2 },
-  section: { fontSize: 14, fontWeight: '700', color: colors.text, marginTop: spacing.md, marginBottom: spacing.sm },
+  authorName: { fontSize: 15, fontWeight: '600', color: colors.text },
+  authorMeta: { fontSize: 12, color: colors.textMuted, marginLeft: spacing.xs + 2 },
   card: {
     backgroundColor: colors.card, borderRadius: radius.lg, borderWidth: 1,
-    borderColor: colors.border, paddingHorizontal: spacing.md, paddingVertical: spacing.xs,
+    borderColor: colors.border, padding: spacing.md, marginBottom: spacing.sm + 4,
   },
-  desc: { fontSize: 13, color: colors.text, lineHeight: 20, paddingVertical: spacing.sm },
+  desc: { fontSize: 14, color: colors.text, lineHeight: 20 },
 });

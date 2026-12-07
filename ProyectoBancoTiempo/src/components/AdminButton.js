@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
   },
   primary: { backgroundColor: colors.admin },
-  outline: { backgroundColor: colors.card, borderWidth: 1.5, borderColor: colors.admin },
+  outline: { backgroundColor: colors.adminSoft, borderWidth: 1.5, borderColor: colors.admin },
   outlineDanger: { borderColor: colors.danger },
   danger: { backgroundColor: colors.danger },
   disabled: { opacity: 0.45 },

@@ -245,7 +245,12 @@ export function DataProvider({ children }) {
       ...(cambios.nombre ? { iniciales: inicialesDe(cambios.nombre) } : {}),
     });
 
-  const eliminarUsuario = (id) => eliminar('usuarios', id);
+  const eliminarUsuario = (id) => {
+    eliminar('usuarios', id);
+    if (sesionId === id) {
+      setSesionId(null);
+    }
+  };
 
   /* ---------- Catálogos ---------- */
   const crearCategoria = (datos) => crear('categorias', { activa: true, ...datos }, 'cat');
